@@ -34,6 +34,7 @@ func loadTest(name string) (Test, error) {
 }
 
 func loadTests(testsDir string) ([]Test, error) {
+	testsDir = path.Join(testsDir, "tests")
 	dir, err := os.ReadDir(testsDir)
 	if err != nil {
 		return []Test{}, fmt.Errorf("failed to read %s directory: %v", testsDir, err)
@@ -52,7 +53,7 @@ func loadTests(testsDir string) ([]Test, error) {
 }
 
 func LoadTask(name string) (Task, error) {
-	tasksDir := os.Getenv("TASKS_DIR")
+	const tasksDir = "./tests_tasks" // TODO: get tasks dir from env
 	if tasksDir == "" {
 		return Task{}, fmt.Errorf("can't find tasks")
 	}

@@ -20,7 +20,11 @@ func (r *PythonRunner) Run(ctx context.Context, code string, input io.Reader) Ex
 	case <-ctx.Done():
 		res.Error = ErrorTimeout
 	case err := <-waitWrapper(cmd.Run):
-		res.Error = err
+		if err != nil {
+			res.Error = ErrorRuntime
+		} else {
+			res.Error = nil
+		}
 	}
 	return res
 }

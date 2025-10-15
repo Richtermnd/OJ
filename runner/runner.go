@@ -8,7 +8,11 @@ import (
 	"os/exec"
 )
 
-var ErrorTimeout = errors.New("timeout error")
+var (
+	ErrorTimeout     = errors.New("timeout error")
+	ErrorRuntime     = errors.New("timeout error")
+	ErrorCompileTime = errors.New("timeout error")
+)
 
 type ExecResult struct {
 	cmd    *exec.Cmd
